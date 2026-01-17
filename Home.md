@@ -16,8 +16,8 @@ Students will examine network-based threats whether originating from the Interne
 
 # Tech Lab Journals
 ## Module 1: Introduction, Routing + DMZ
-> [[Module 1: Intro Notes]]</br>
-> [[Lab 01 - Routing and DMZ]]</br>
-> [[Assignment 01 - Remote Access]]</br>
+> [[Module 1: Intro Notes]]<br>
+> [[Lab 01 - Routing and DMZ]]<br>
+> [[Assignment 01 - Remote Access]]<br>
 
 ## 
