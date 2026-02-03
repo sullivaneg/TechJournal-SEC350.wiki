@@ -33,6 +33,10 @@
     * Configure as rsyslog server
 
 ***
+# Network Diagram
+<img width="795" height="648" alt="networkdiagram" src="https://github.com/user-attachments/assets/59bf1409-2e9b-4d1c-a103-c8c488f61e83" />
+
+***
 
 # Configuring rw01
 rw01 is a Linux system based upon Ubuntu (xubuntu) that will be used to test your firewall defenses. 
