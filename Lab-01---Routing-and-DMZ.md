@@ -148,6 +148,74 @@ Log01 is starting on DMZ but then it will move to its own network
 ## Configuring firewall to allow http, https
 1. ```sudo firewall-cmd --permanent --add-service=http```
 2. ```sudo firewall-cmd --permanent --add-service=https```
+3. ```sudo firewall-cmd --reload```
+
+## Testing httpd on web01 from rw01
+rw01's default gateway is 10.0.17.2, we need to tell it that any address in your DMZ should route via your firewall’s WAN interface.  We do this with a static route on rw01.
+1. add static route -> ```sudo ip route add 172.16.50.0/29 via 10.0.17.130```
+2. Check connectivity<br>
+<img width="441" height="107" alt="image" src="https://github.com/user-attachments/assets/e03d83d8-3fa4-447a-be2e-c3da5beb5084" /><br>
+3. Browse to test page<br>
+
+***
+# Configuring rsyslog services on log01
+log01 will be receiving syslog traffic from fw01 and web01. 
+1. Allow UDP and TCP 514 for syslog traffic permanently.
+  * ```sudo firewall-cmd --permanent --add-port=514/tcp```
+  * ```sudo firewall-cmd --permanent --add-port=514/udp``
+  * ```sudo firewall-cmd --reload```
+2. Check for syslog -> ```sudo systemctl status rsyslog```<br>
+<img width="1206" height="279" alt="image" src="https://github.com/user-attachments/assets/fcad9c8e-012d-4a0c-be26-06b24c0a1b28" /><br>
+3. On log01, the /etc/rsyslog.conf file needs to be modified to receive syslog messages over ports 514 tcp and udp.  Uncomment the appropriate lines (see below) and restart the rsyslog service
+  * Uncomment tcp/udp reception input and module<br>
+  <img width="572" height="164" alt="image" src="https://github.com/user-attachments/assets/32b2e053-fd29-4cc6-95c5-bf1dbe366abc" /><br>
+  * ```sudo systemctl restart rsyslog```
+  * Check<br>
+  <img width="722" height="118" alt="image" src="https://github.com/user-attachments/assets/73c21796-fa37-4fe1-9868-d978ca902834" /><br>
+
+***
+# Configuring rsyslog client on web01
+1. Check for rsyslog -> ```sudo systemctl status rsyslog```
+2. ```sudo vi /etc/rsyslog.d/sec350.conf```<br>
+<img width="268" height="72" alt="image" src="https://github.com/user-attachments/assets/e5cb385e-513e-49f9-b666-42534a0c7e17" /><br>
+3. ```sudo systemctl restart rsyslog```
+
+## Test rsyslog messaging from web01 to log01
+1. On log01, tail -f the /var/log/messages file<br>
+<img width="1282" height="230" alt="image" src="https://github.com/user-attachments/assets/cec38ef1-c56f-479d-ba5f-0ed27e66ac9d" /><br>
+2. On web01 use logger to send a syslog message<br> -> ```logger -t test TESTFROMWEB01TOLOG01```
+3. Check log01's /var/log/messages<br>
+<img width="1286" height="237" alt="image" src="https://github.com/user-attachments/assets/4c112447-c9e2-4f3b-8379-65acad898a7a" /><br>
+
+***
+# rw01 -> SSH -> web01 -> SSH -> log01
+From rw01, use a SSH session to login to web01, from that SSH session login to log01.<br>
+
+***
+#vyOS Commands
+* Configuration
+  * ```config``` -> Enters configuration mode
+  * ```commit``` -> Applies changes
+  * ```save``` -> Saves changes
+* Set Hostname -> ```set system host-name <hostname>```
+* Set Interfaces -> ```set interfaces ethernet ethX description <description>```
+* Set Interfaces IP Address -> ```set interfaces ethernet ethX address <ip address>/<cidr>```
+* Set Gateway -> ```set protocols static route 0.0.0.0/0 next-hop <gateway address>```
+* Set DNS -> ```set system name-server <ns ip address>```
+* Set NAT 
+  * ```set nat source rule <rule #> description <description>```
+  * ```set nat source rule <rule #> outbound-interface name ethX```
+  * ```set nat source rule <rule #> source address <ip address>/<cidr>```
+  * ```set nat source rule <rule #> translation address masquerade```
+* Set DNS forwarding
+  * ```set service dns forwarding listen-address <ip addr>```
+  * ```set service dns forwarding allow-from <ip address>/<cidr>```
+  * ```set service dns forwarding system```
+
+***
+
+
+
 
 
 
