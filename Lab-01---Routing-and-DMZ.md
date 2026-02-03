@@ -124,6 +124,31 @@ Web01 is a Rocky Web Server that should be placed on the DMZ Network with the IP
 3. ```set service dns forwarding system```
 4. ```commit``` -> ```save```
 
+***
+# Configuring log01
+Log01 is starting on DMZ but then it will move to its own network
+## Set IP, hostname, user, change passwd
+1. ```nmtui```<br>
+<img width="602" height="254" alt="image" src="https://github.com/user-attachments/assets/54aa0ff7-2a51-4118-b561-eecd647171de" /><br>
+2. Change hostname<br>
+<img width="424" height="115" alt="image" src="https://github.com/user-attachments/assets/c1c5c4f3-44eb-4572-8f1d-5a594703cecd" /><br>
+3. Add user (```useradd emma```), change password (```passwd``` & ```passwd emma```), add to wheel group (```usermod -aG wheel emma```, confirm (```groups emma```), exit and sign in as named user
+4. Check if you can ping by hostname:<br>
+<img width="842" height="368" alt="image" src="https://github.com/user-attachments/assets/babeaa0e-c011-4f3a-8ee3-0d6a8172c261" /><br>
+
+***
+# Configuring httpd on web01
+## Installing httpd
+1. ```sudo dnf update```
+2. ```sudo dnf install httpd```
+3. ```sudo systemctl start httpd```
+4. ```sudo systemctl enable httpd```
+5. ```sudo systemctl status httpd```
+
+## Configuring firewall to allow http, https
+1. ```sudo firewall-cmd --permanent --add-service=http```
+2. ```sudo firewall-cmd --permanent --add-service=https```
+
 
 
 
