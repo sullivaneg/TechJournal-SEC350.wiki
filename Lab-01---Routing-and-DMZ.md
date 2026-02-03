@@ -96,12 +96,33 @@ We're configuring routing using vyOS on fw01.
 # Configuring web01
 Web01 is a Rocky Web Server that should be placed on the DMZ Network with the IP Address of 172.16.50.3/29. 
 1. Ensure web01’s network adapter is on the SEC350-DMZ Network.<br>
-<img width="596" height="151" alt="image" src="https://github.com/user-attachments/assets/413647fa-a5dd-4673-b817-95c26032d188" /><br>
+<img width="601" height="201" alt="image" src="https://github.com/user-attachments/assets/009c158c-16b7-4810-8f2c-f9e870e78700" />
+<br>
 2. ```nmtui```<br>
 <img width="600" height="251" alt="image" src="https://github.com/user-attachments/assets/0c2d8bd5-16e6-4a8c-84ac-6bf9510a1ab0" /><br>
 3. ```sudo restart NetworkManager```
 4. ```sudo nmtui```<br>
 <img width="432" height="122" alt="image" src="https://github.com/user-attachments/assets/bcec7943-c4ed-4621-8059-0b768959c123" /><br>
+5. Test connectivity<br>
+<img width="533" height="115" alt="image" src="https://github.com/user-attachments/assets/e730df09-539d-4129-960b-9231f7fccc36" /><br>
+6. Add user (```useradd emma```), change password (```passwd``` & ```passwd emma```), add to wheel group (```usermod -aG wheel emma```, confirm (```groups emma```), exit and sign in as named user
+
+***
+# Configuring fw01 for NAT and DNS Forwarding on fw01
+## NAT
+1. ```configure``` -> ```set nat source rule 10 description "NAT FROM DMZ to WAN"```
+2. ```set nat source rule 10 outbound-interface name eth0```
+3. ```set nat source rule 10 source address 172.16.50.0/29```
+4. ```set nat source rule 10 translation address masquerade```
+5. ```commit``` -> ```save```
+6. Confirm that you can ping ip addresses but not hostnames from web01<br>
+<img width="540" height="178" alt="image" src="https://github.com/user-attachments/assets/642dd133-d6d8-42f7-ba5a-1c4e8e1d5d8a" /><br>
+
+## DNS Forwarding
+1. ```set service dns forwarding listen-address 172.16.50.2```
+2. ```set service dns forwarding allow-from 172.16.50.0/29```
+3. ```set service dns forwarding system```
+4. ```commit``` -> ```save```
 
 
 
