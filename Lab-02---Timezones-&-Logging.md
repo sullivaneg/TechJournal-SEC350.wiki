@@ -1,0 +1,31 @@
+# Objective
+"You will note very quickly that none of your systems record the timezone within the syslog entry.  Without this data, it is challenging to develop a cohesive timeline for events that span multiple log sources and multiple time zones. We are going to fix this."
+
+***
+# RW01
+1. Comment out a line in syslog.conf file -> `sudo nano /etc/rsyslog.conf`<br>
+<img width="579" height="307" alt="image" src="https://github.com/user-attachments/assets/836ec0c3-8b6f-4b7c-a11c-eb768126eea8" /><br>
+2. `sudo systemctl restart rsyslog`<br>
+3. Test<br>
+<img width="579" height="158" alt="image" src="https://github.com/user-attachments/assets/441e0455-f4d9-47c9-b648-41156fc5e636" />
+
+# Apply Changes to Web01 and Log01
+## Web01
+1. `sudo vi /etc/rsyslog.conf`<br>
+<img width="651" height="53" alt="Screenshot 2026-02-18 at 1 18 37 PM" src="https://github.com/user-attachments/assets/f0b555fd-6bf8-4154-9ef2-d85afef6bb27" /><br>
+2. Restart rsyslog
+3. Test<br>
+<img width="655" height="72" alt="image" src="https://github.com/user-attachments/assets/62c3239f-1e17-4db9-9dcd-6005f59b85f4" />
+
+## Log01
+1. `sudo vi /etc/rsyslog.conf`<br>
+<img width="609" height="132" alt="Screenshot 2026-02-18 at 1 23 43 PM" src="https://github.com/user-attachments/assets/c249fdb0-e294-4dfc-829c-df9e0103062a" /><br>
+2. Restart rsyslog
+3. Test<br>
+<img width="652" height="71" alt="image" src="https://github.com/user-attachments/assets/44f00d85-c538-4784-9981-6ca9ba7340ae" />
+
+# Set up mgmt01
+"mgmt01 is an xubuntu system that will be used to simplify remote management, giving you the ability to copy/paste to your internal systems to include VyOS."
+1. mgmt01 should be on the LAN
+2. Create named admin user and hostname
+3. 
