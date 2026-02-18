@@ -20,4 +20,19 @@ Students will examine network-based threats whether originating from the Interne
 > [[Lab 01 - Routing and DMZ]]<br>
 > [[Assignment 01 - Remote Access]]<br>
 
-## 
+## Module 2: Timezones & Logging
+> [[Module 2: Notes]]<br>
+> [[Lab 02 - Timezones & Logging]]<br>
+
+## Module 3: Segmentation
+> [[Module 3: Notes]]<br>
+> [[Lab 03 - Segmentation]]<br>
+
+## Module 4: Network Firewalls
+> [[Module 4: Notes]]<br>
+> [[Lab 04 - Network Firewalls]]<br>
+
+## Module 5: Wash + WAF
+> [[Module 5: Notes]]<br>
+> [[Lab 05 - Wazuh WAF]]<br>
+
