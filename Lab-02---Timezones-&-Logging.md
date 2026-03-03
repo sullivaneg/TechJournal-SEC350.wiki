@@ -28,4 +28,42 @@
 "mgmt01 is an xubuntu system that will be used to simplify remote management, giving you the ability to copy/paste to your internal systems to include VyOS."
 1. mgmt01 should be on the LAN
 2. Create named admin user and hostname
-3. 
+3. Give IP 172.16.150.10/24 and Default gateway 172.16.150.2
+
+## Set up new NAT Firewall Rules (fw-01
+1. NAT Source rule from LAN to WAN
+  ```     
+  configure     
+  set nat source rule 20 description "NAT FROM LAN TO WAN"     
+  set nat source rule 20 outbound-interface name eth0     
+  set nat source rule 20 source address 172.16.150.0/24     
+  set nat source rule 20 translation address masquerade     
+  commit     
+  save     
+  ```     
+2. DNS Forwarding Entries
+  ```          
+  configure     
+  set service dns forwarding listen-address 172.16.150.2     
+  set service dns forwarding allow-from 172.16.150.0/24     
+  commit     
+  save     
+  ```     
+
+# Change username and password on vyos fw01
+* Adding a new admin user
+  ```     
+  configure     
+  set system login user emma full-name "Emma"     
+  set system login user <username> authentication plaintext-password <password>     
+  commit      
+  save     
+  ```      
+* Changing password
+  ```     
+  configure     
+  set system login user vyos authentication plaintext-password <password>     
+  commit     
+  save     
+  ```
+  *Repeat for Emma user too*
