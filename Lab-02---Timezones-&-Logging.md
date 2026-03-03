@@ -87,4 +87,25 @@
 
 # Web01: Logging Authorization Events
 We are going to modify the rsyslog client config on Web01 so that authentication events are forwarded to our log server.
-1. `sudo vi /etc/rsyslog.d/sec350.conf`
+1. `sudo vi /etc/rsyslog.d/sec350.conf`<br>
+<img width="221" height="39" alt="image" src="https://github.com/user-attachments/assets/907f20f0-f8b7-4e9f-8f9a-5c0c70a7a268" /><br>
+
+## Rw01 -> ssh -> web01
+1. ssh into web01 from rw01 -> *Make sure to type in the wrong password at least once*
+2. `cat /var/log/remote-syslog/web01-emma/2026.03.03.sshd.log`
+<img width="1174" height="136" alt="image" src="https://github.com/user-attachments/assets/0c13ef61-a66f-41e1-8b06-99098eda8f0f" />
+
+# Fw01 Logging Authorization Events
+1. in Vyos
+```     
+conf
+set system syslog remote 172.16.50.5 facility authpriv level info    
+commit     
+save     
+```     
+2. Exit until you need to login again -> login with the wrong password
+3. Login to log01
+4. Install tree -> `sudo dnf install tree` -> use tree to view log directory structure<br>
+<img width="1174" height="136" alt="image" src="https://github.com/user-attachments/assets/60da4249-3ab5-456b-baab-dc38b8c8a5c7" /><br>
+5. Cat the login file<br>
+
