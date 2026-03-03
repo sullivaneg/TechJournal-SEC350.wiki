@@ -80,6 +80,11 @@
 1. `cd /etc/rsyslog.d`
 2. `sudo dnf update` -> `sudo dnf install wget`
 3. `sudo wget https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf`
-4. restart rsyslog and test
-  * logger -t TEST CONTENT
-  
+4. restart rsyslog and test (by sshing into web01)
+  * `logger -t I am testing rsyslog from web01`
+5. Back on LOG01 - `sudo ls -lR /var/log/remote-syslog/`
+6. `cat /var/log/remote-syslog/web01-emma/YYYY.MM.DD.I.log`
+
+# Web01: Logging Authorization Events
+We are going to modify the rsyslog client config on Web01 so that authentication events are forwarded to our log server.
+1. `sudo vi /etc/rsyslog.d/sec350.conf`
