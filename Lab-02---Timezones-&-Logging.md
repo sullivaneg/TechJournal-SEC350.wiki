@@ -49,7 +49,10 @@
   commit     
   save     
   ```     
+3. Testing dns<br>
+<img width="565" height="126" alt="image" src="https://github.com/user-attachments/assets/ba0d7cac-dd14-4701-9e1a-0ff892024b14" /><br>
 
+## 
 # Change username and password on vyos fw01
 * Adding a new admin user
   ```     
