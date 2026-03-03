@@ -73,4 +73,5 @@
 
 # Log Organization
 1. Undo the work to /etc/rsyslog.conf. Recomment these lines:
-  
+ 
+<img width="808" height="294" alt="image" src="https://github.com/user-attachments/assets/212b09ea-bc40-4765-a599-b235613ff1a1" />
