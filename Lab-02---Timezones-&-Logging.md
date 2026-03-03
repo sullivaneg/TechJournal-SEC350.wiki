@@ -51,8 +51,8 @@
   ```     
 3. Testing dns<br>
 <img width="565" height="126" alt="image" src="https://github.com/user-attachments/assets/ba0d7cac-dd14-4701-9e1a-0ff892024b14" /><br>
+4. Install Chrome Remote Desktop on MGMT01
 
-## 
 # Change username and password on vyos fw01
 * Adding a new admin user
   ```     
@@ -70,3 +70,7 @@
   save     
   ```
   *Repeat for Emma user too*
+
+# Log Organization
+1. Undo the work to /etc/rsyslog.conf. Recomment these lines:
+  
