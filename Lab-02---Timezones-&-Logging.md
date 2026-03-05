@@ -1,6 +1,9 @@
 # Objective
 "You will note very quickly that none of your systems record the timezone within the syslog entry.  Without this data, it is challenging to develop a cohesive timeline for events that span multiple log sources and multiple time zones. We are going to fix this."
 
+# Updated Network Diagram
+<img width="893" height="689" alt="Screenshot 2026-03-05 at 11 38 04 AM" src="https://github.com/user-attachments/assets/54c36927-809c-4b06-960d-9ed21446156c" />
+
 ***
 # RW01
 1. Comment out a line in syslog.conf file -> `sudo nano /etc/rsyslog.conf`<br>
