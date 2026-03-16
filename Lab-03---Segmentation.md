@@ -149,5 +149,34 @@ The Management Firewall is going to separate the main LAN production network fro
 
 ***
 # Exporting Firewall Configuration
+Thanks to Rune for helping me with this part.
+
 ## fw01
-1. 
+1. `show configuration commands | grep -v "syslog global\|ntp\|login\|console\|config\|hw-id\|loopback\|conntrack" > /config/fw01-config-1.txt`
+2. `configure` -> `set service ssh` -> `commit` -> `save`
+3. **After Done** -> `delete service ssh`
+
+## fw-mgmt
+1. `show configuration commands | grep -v "syslog global\|ntp\|login\|console\|config\|hw-id\|loopback\|conntrack" > /config/fw-mgmt-config-1.txt`
+2. `configure` -> `set service ssh` -> `commit` -> `save`
+3. **After Done** -> `delete service ssh`
+
+## mgmt01
+1. `scp emma@172.16.150.2:/config/fw01-config-1.txt`
+2. `ssh-keygen -t rsa -b 4096`
+3. `eval "$(ssh-agent -s)"`
+4. `cat /root/.ssh/id_ed25519.pub` -> Copy and Paste In Github: `Settings` -> `SSH and GPG keys` -> `New SSH key` -> `Authentication key`
+5. `ssh -T git@github.com`
+6. `apt-get install git` -> `git clone <repo url>`
+7. `mkdir SEC350/fw-config` -> `cp fw01-config-1.txt SEC350/firewall-config`
+8. `git config --global user.email "your.email@gmail.com"`
+9. `git config --global user.name "name"`
+10. `git add` -> `git commit -m <message>` -> `git push`
+
+## mgmt02
+1. `scp emma@172.16.200.2:/config/fw-mgmt-config-1.txt`
+2. `scp C:\Users\emma\fw-mgmt-config-1.txt emma@172.16.150.10:/home/Emma`
+
+## mgmt01
+1. `cp fw-mgmt-config-1.txt SEC350/firewall-config` 
+2. `git add` -> `git commit -m <message>` -> `git push`
