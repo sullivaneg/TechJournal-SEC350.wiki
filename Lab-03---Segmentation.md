@@ -165,7 +165,7 @@ Thanks to Rune for helping me with this part.
 1. `scp emma@172.16.150.2:/config/fw01-config-1.txt`
 2. `ssh-keygen -t rsa -b 4096`
 3. `eval "$(ssh-agent -s)"` -> `ssh-add /home/Emma/.ssh/id_rsa`
-4. `cat /home/rmma/.ssh/id_rsa` -> Copy and Paste In Github: `Settings` -> `SSH and GPG keys` -> `New SSH key` -> `Authentication key`
+4. `cat /home/rmma/.ssh/id_rsa.pub` -> Copy and Paste In Github: `Settings` -> `SSH and GPG keys` -> `New SSH key` -> `Authentication key`
 5. `ssh -T git@github.com`
 6. `apt-get install git` -> `git clone <repo url>`
 7. `mkdir SEC350/fw-config` -> `cp fw01-config-1.txt SEC350/firewall-config`
