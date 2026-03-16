@@ -47,7 +47,7 @@ In this lab, we are going to segment our network by adding a new firewall and a 
   ```    
 # Configure fw-mgmt
 The Management Firewall is going to separate the main LAN production network from the systems used by administrators to manage this network (MGMT).<br>
-<img width="1536" height="648" alt="image" src="https://github.com/user-attachments/assets/a786daf2-885f-4aa3-ae2a-c419bd82324b" />
+<img width="957" height="328" alt="image" src="https://github.com/user-attachments/assets/5bf8c0ea-fad7-4f86-910f-e3e7d601829e" />
 1. Set Hostname<br>
   ```    
   configure    
