@@ -13,6 +13,7 @@ In this lab, we are going to segment our network by adding a new firewall and a 
 | wks01-emma | Windows 2019 Desktop | 172.16.150.50 | 172.16.150.2 | LAN /24 | End User Workstation |
 | fw-mgmt-emma | vyos | LAN (eth0): 172.16.150.3<br> MGMT (eth1): 172.16.200.2 |  | LAN /24<br> MGMT /28 | Firewall between LAN and MGMT |
 | mgmt02-emma | Windows 2019 Desktop | 172.16.200.11 | 172.16.200.2 | MGMT /28 | LAN Management |
+| wazuh-emma | Ubuntu Linux | 172.16.200.10 | 172.16.200.2 | MGMT /28 | Ubuntu Server taking over for log01 |
 
 ***
 # Configure WKS01
@@ -116,4 +117,37 @@ The Management Firewall is going to separate the main LAN production network fro
   save   
   ```   
 
-#
+***
+# Bye Bye Log01
+***
+
+# Configure Server Wazuh
+"Wazuh is a new ubuntu server. Configure it on the SEC350-MGMT network with the following address information. It may take some time to boot because it's looking for a non-existent dhcp server."
+
+1. Add to MGMT Network device/subnet
+2. Basic Setup
+  * Change password for default user: `passwd`
+  * Add new named admin user: `sudo adduser emma` -> `sudo usermod -aG sudo emma` -> Log out and back in
+  * Change Hostname: `sudo hostnamectl set-hostname wazuh-emma`
+  * `sudo vi /etc/hosts`<br>
+      <img width="495" height="163" alt="image" src="https://github.com/user-attachments/assets/2374e964-06ac-4476-b5a4-6b30fb8b2028" /><br>
+3. Configure IP using Netplan -> `sudo vi /etc/netplan/50-cloud-init.yaml`<br>
+<img width="696" height="310" alt="image" src="https://github.com/user-attachments/assets/8f4f48d2-9cc1-4224-aabd-9be7a57f8e1f" /><br>
+4. `sudo netplan try` -> `sudo netplan apply`
+5. Test<br>
+<img width="735" height="386" alt="image" src="https://github.com/user-attachments/assets/271b9845-a62b-4a4d-aecb-aac2cb0d0116" /><br>
+
+# Update Client Logging Configurations
+1. On web01, remove your rsyslog dropin configuration from /etc/rsyslog.d -> `sudo rm /etc/rsyslog.d/sec350.conf`
+2. On fw1, delete syslog host 172.16.50.5 setting from configuration<br>
+  ```     
+  configure    
+  delete system syslog remote 172.16.50.5     
+  commit     
+  save      
+  ```
+
+***
+# Exporting Firewall Configuration
+## fw01
+1. 
