@@ -30,7 +30,8 @@ Students will examine network-based threats whether originating from the Interne
 
 ## Module 4: Network Firewalls
 > [[Module 4: Notes]]<br>
-> [[Lab 04 - Network Firewalls]]<br>
+> [[Lab 4.1 - Wazuh]]<br>
+> [[Lab 4.2 - Network Firewalls
 
 ## Module 5: Wash + WAF
 > [[Module 5: Notes]]<br>
