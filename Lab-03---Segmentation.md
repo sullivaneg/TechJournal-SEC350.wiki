@@ -15,6 +15,9 @@ In this lab, we are going to segment our network by adding a new firewall and a 
 | mgmt02-emma | Windows 2019 Desktop | 172.16.200.11 | 172.16.200.2 | MGMT /28 | LAN Management |
 | wazuh-emma | Ubuntu Linux | 172.16.200.10 | 172.16.200.2 | MGMT /28 | Ubuntu Server taking over for log01 |
 
+# Updated Network Diagram
+<img width="681" height="835" alt="Untitled Diagram drawio" src="https://github.com/user-attachments/assets/e0e1f74b-1bc3-41a2-ab20-26ac2fa5d262" />
+
 ***
 # Configure WKS01
 1. Add WKS01 to the LAN
