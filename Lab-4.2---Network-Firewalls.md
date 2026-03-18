@@ -195,3 +195,113 @@ set firewall ipv4 name LAN-to-DMZ rule 21 protocol tcp
 commit
 save
 ```
+
+<img width="723" height="249" alt="image" src="https://github.com/user-attachments/assets/ebc69622-7bed-45b7-84f3-bc603a7db300" />
+
+## Step 11: DMZ to LAN Firewall
+```
+set firewall ipv4 name DMZ-to-LAN rule 1 description "ALLOW TRAFFIC BACK FROM DMZ to LAN"
+set firewall ipv4 name DMZ-to-LAN rule 1 action accept
+set firewall ipv4 name DMZ-to-LAN rule 1 state established
+```
+
+***
+# Task 2: Configuring fw-mgmt
+## Create LAN and MGMT zones on fw-mgmt
+### Create Zones and Assign Interfaces
+```
+configure
+
+set firewall zone LAN
+set firewall zone MGMT
+set firewall zone LAN member interface eth0
+set firewall zone MGMT member interface eth1
+```
+
+### LAN-to-MGMT
+Create a LAN-to-MGMT firewall that:
+* Allows 1514,1515/tcp from LAN to wazuh
+* Allows 443/tcp from mgmt01 on LAN to wazuh
+* Allows 22/tcp from mgmt01 on LAN to wazuh
+* Allows established traffic back through the related firewall
+
+1. Create the firewall and set zone
+```
+set firewall ipv4 name LAN-to-MGMT default-action drop
+set firewall ipv4 name LAN-to-MGMT default-log
+set firewall zone MGMT from LAN firewall name LAN-to-MGMT
+```
+
+2. Rule 1: Allow Established traffic back
+```
+set firewall ipv4 name LAN-to-MGMT rule 1 description "ALLOW TRAFFIC BACK FROM LAN to MGMT"
+set firewall ipv4 name LAN-to-MGMT rule 1 action accept
+set firewall ipv4 name LAN-to-MGMT rule 1 state established
+```
+
+3. Rule 10: Allow Wazuh agent ports from LAN
+```
+set firewall ipv4 name LAN-to-MGMT rule 10 description "ALLOW 1514,1515/tcp FROM LAN to WAZUH"
+set firewall ipv4 name LAN-to-MGMT rule 10 action accept
+set firewall ipv4 name LAN-to-MGMT rule 10 destination address 172.16.200.10
+set firewall ipv4 name LAN-to-MGMT rule 10 destination port 1514,1515
+set firewall ipv4 name LAN-to-MGMT rule 10 protocol tcp
+```
+
+4. Rule 20: Allow 443 from mgmt01 to wazuh
+```
+set firewall ipv4 name LAN-to-MGMT rule 20 description "ALLOW PORT 443 FROM MGMT01 to WAZUH"
+set firewall ipv4 name LAN-to-MGMT rule 20 action accept
+set firewall ipv4 name LAN-to-MGMT rule 20 source address 172.16.150.10
+set firewall ipv4 name LAN-to-MGMT rule 20 destination address 172.16.200.10
+set firewall ipv4 name LAN-to-MGMT rule 20 destination port 443
+set firewall ipv4 name LAN-to-MGMT rule 20 protocol tcp
+```
+
+5. Rule 30: Allow 22 from mgmt01 to wazuh
+```
+set firewall ipv4 name LAN-to-MGMT rule 30 description "ALLOW PORT 22 FROM MGMT01 to WAZUH"
+set firewall ipv4 name LAN-to-MGMT rule 30 action accept
+set firewall ipv4 name LAN-to-MGMT rule 30 source address 172.16.150.10
+set firewall ipv4 name LAN-to-MGMT rule 30 destination address 172.16.200.10
+set firewall ipv4 name LAN-to-MGMT rule 30 destination port 22
+set firewall ipv4 name LAN-to-MGMT rule 30 protocol tcp
+```
+
+### MGMT-to-LAN
+Create a MGMT-TO-LAN firewall that:
+* Allows MGMT to initiate any connection to the LAN
+* Allows MGMT to initiate any connection to the DMZ
+* Allows established traffic back again
+If you do this right, you should be able to connect from mgmt02 to the DMZ like so.
+1. wget to web01
+2. ping to mgmt01
+3. ping outside will fail because you didn't explicitly allow MGMT to go anywhere but LAN and DMZ.
+
+1. Create the firewall and set zone
+```
+set firewall ipv4 name MGMT-to-LAN default-action drop
+set firewall ipv4 name MGMT-to-LAN default-log
+set firewall zone LAN from MGMT firewall name MGMT-to-LAN
+```
+
+2. Rule 1: Allow established traffic back
+```
+set firewall ipv4 name MGMT-to-LAN rule 1 description "ALLOW ESTABLISHED TRAFFIC BACK"
+set firewall ipv4 name MGMT-to-LAN rule 1 action accept
+set firewall ipv4 name MGMT-to-LAN rule 1 state established
+```
+
+3. Rule 10: Allow MGMT to initiate any connection to LAN
+```
+set firewall ipv4 name MGMT-to-LAN rule 10 description "ALLOW MGMT to LAN ALL CONNECTIONS"
+set firewall ipv4 name MGMT-to-LAN rule 10 action accept
+```
+
+4. Rule 20: Allow MGMT to initiate any connection to DMZ
+```
+set firewall ipv4 name MGMT-to-LAN rule 20 description "ALLOW MGMT to DMZ ALL CONNECTIONS"
+set firewall ipv4 name MGMT-to-LAN rule 20 action accept
+set firewall ipv4 name MGMT-to-LAN rule 20 destination address 172.16.50.0/29
+```
+
