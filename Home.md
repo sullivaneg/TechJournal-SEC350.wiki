@@ -37,3 +37,7 @@ Students will examine network-based threats whether originating from the Interne
 > [[Module 5: Notes]]<br>
 > [[Lab 05 - Wazuh WAF]]<br>
 
+## Module 6: Port Forwarding and Jump Boxes
+> [[Module 6: Notes]]<br>
+> [[Lab 06 - Port Forwarding and Jump Boxes]]
+
