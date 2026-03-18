@@ -14,6 +14,8 @@
 | mgmt02-emma | Windows 2019 Desktop | 172.16.200.11 | 172.16.200.2 | MGMT /28 | LAN Management |
 | wazuh-emma | Ubuntu Linux | 172.16.200.10 | 172.16.200.2 | MGMT /28 | Ubuntu Server taking over for log01 |
 
+# Updated Network Diagram
+
 ***
 # Remove Static Route from rw01
 * `sudo ip route del 172.16.50.0/29`
@@ -106,3 +108,4 @@ set firewall ipv4 name WAN-to-DMZ rule 20 destination port 22
 
 3. Attempt your SSH from web01 to your fw01's eth0 address. Make sure to tell ssh which keys to use.  -> `ssh -i ~/keys/jump_access_key emma-jump@10.0.17.130`
 
+# Reflection
