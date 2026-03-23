@@ -41,3 +41,4 @@ Students will examine network-based threats whether originating from the Interne
 > [[Module 6: Notes]]<br>
 > [[Lab 06 - Port Forwarding and Jump Boxes]]
 
+## Module 8: 
