@@ -12,12 +12,15 @@ Web01 is history; replaced with a new Nginx web server using same IP as Web01
 
 | Hostname | OS | IP | Gateway | Location | Description |
 | :---- | :---- | :---- | :---- | :---- | :---- |
-| traveler-emma |  | 10.0.17.30 | 10.0.17.2 | WAN /24 | Road Warrior |
-| edge01-emma | | WAN (eth0): 10.0.17.130<br> DMZ (eth1): 172.16.50.2<br> LAN (eth2): 172.16.150.2 |  | WAN /24<br> DMZ /29<br> LAN /24<br> | Firewall \- Has 3 different interfaces for WAN, LAN, DMZ |
-| nginx-emma |  | 172.16.50.3 | 172.16.50.2 | DMZ /29 | Web Server |
+| traveler-emma | Windows | 10.0.17.30 | 10.0.17.2 | WAN /24 | Road Warrior |
+| edge01-emma | vyos | WAN (eth0): 10.0.17.130<br> DMZ (eth1): 172.16.50.2<br> LAN (eth2): 172.16.150.2 |  | WAN /24<br> DMZ /29<br> LAN /24<br> | Firewall \- Has 3 different interfaces for WAN, LAN, DMZ |
+| nginx-emma | Ubuntu Linux | 172.16.50.3 | 172.16.50.2 | DMZ /29 | Web Server |
 | mgmt01-emma | Ubuntu Linux | 172.16.150.10 | 172.16.150.2 | LAN /24 | Management |
 | wks01-emma | Windows 2019 Desktop | 172.16.150.50 | 172.16.150.2 | LAN /24 | End User Workstation |
 | fw-mgmt-emma | vyos | LAN (eth0): 172.16.150.3<br> MGMT (eth1): 172.16.200.2 |  | LAN /24<br> MGMT /28 | Firewall between LAN and MGMT |
 | mgmt02-emma | Windows 2019 Desktop | 172.16.200.11 | 172.16.200.2 | MGMT /28 | LAN Management |
 | wazuh-emma | Ubuntu Linux | 172.16.200.10 | 172.16.200.2 | MGMT /28 | Ubuntu Server taking over for log01 |
 | ca-emma |   | 172.16.200.12 | 172.16.200.2 |  | |
+
+
+
