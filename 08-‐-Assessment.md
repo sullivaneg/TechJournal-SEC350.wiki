@@ -28,4 +28,4 @@ Web01 is history; replaced with a new Nginx web server using same IP as Web01
 # Edge01 - Network Configuration
 **Goal:** Add three network interfaces; one for WAN, LAN, and DMZ. On the WAN interface, the upstream gateway and DNS should be assigned to the class gateway: 10.0.17.2
 
-**[My Tech Journal Entry](https://github.com/sullivaneg/TechJournal-SEC350/wiki/Lab-01---Routing-and-DMZ#configuring-routing-on-fw01)
+**[My Tech Journal Entry](https://github.com/sullivaneg/TechJournal-SEC350/wiki/Lab-01---Routing-and-DMZ#configuring-routing-on-fw01)**
