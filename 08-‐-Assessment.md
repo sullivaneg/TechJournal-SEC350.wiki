@@ -458,9 +458,9 @@ I didn't do this before I put my firewall up. Whoops
 ***
 # DHCP
 **Goal:** Install a DHCP server on the LAN segment, you can choose your own unused IP in the 172.16.150.0/24 range.  DHCP options should include
-  * an IP range of 172.16.150.100-172.16.150.150
-  * a router of 172.16.150.2 
-  * a dns server of 172.16.150.2
+  * an IP range of 172.16.150.100-172.16.150.150 ✅
+  * a router of 172.16.150.2 ✅
+  * a dns server of 172.16.150.2 ✅
 
 **[How to set up an Ubuntu DHCP Server](https://ubuntu.com/server/docs/how-to/networking/install-isc-dhcp-server/)**
 
