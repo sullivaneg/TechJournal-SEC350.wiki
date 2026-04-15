@@ -42,3 +42,13 @@ Students will examine network-based threats whether originating from the Interne
 > [[Lab 06 - Port Forwarding and Jump Boxes]]
 
 ## Module 8: 
+> [SEC-350 Assessment](https://github.com/sullivaneg/TechJournal-SEC350/wiki/08-%E2%80%90-Assessment)<br>
+
+## Module 9: 
+> [Lab 09 - Ad hoc VPN with SSH](https://github.com/sullivaneg/TechJournal-SEC350/wiki/Lab-9.1-%E2%80%90-Ad-Hoc-VPN-with-SSH)<br>
+
+## Module 10: 
+> [[Lab 10 - Wazuh - Windows Logging]]<br>
+
+## Module 11: 
+> [[Lab 11 - Zeek]]
